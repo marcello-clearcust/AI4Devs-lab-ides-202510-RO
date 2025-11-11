@@ -1,0 +1,39 @@
+.file-upload-container {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.file-upload-button {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+}
+
+.file-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.file-size {
+  color: #666;
+}
+
+.remove-file-button {
+  min-width: auto;
+  padding: 0.25rem 0.5rem;
+}
+
+.file-upload-error {
+  display: block;
+  margin-top: 0.25rem;
+}
+

@@ -1,0 +1,68 @@
+# Cursor Rules Configuration
+
+## Memory Bank Usage
+
+This project uses a memory bank system to provide context to AI assistants. The memory bank is located in the `memory-bank/` directory and contains structured information about different aspects of the project.
+
+### Memory Bank Files
+- `project-overview.md`: General project information and structure
+- `backend.md`: Backend architecture, structure, and patterns
+- `frontend.md`: Frontend architecture, structure, and patterns
+- `database.md`: Database configuration, Prisma setup, and connection details
+- `docker.md`: Docker configuration and container management
+- `development-workflow.md`: Common development workflows and commands
+- `architecture.md`: Architecture decisions and design choices
+- `common-patterns.md`: Code conventions, patterns, and best practices
+
+### How to Use Memory Bank
+When working on this project:
+1. **Always reference memory bank files** for context about project structure, conventions, and decisions
+2. **Update memory bank files** when making significant changes to architecture or patterns
+3. **Check relevant memory bank files** before implementing new features to ensure consistency
+4. **Use memory bank context** to understand why certain decisions were made
+
+### Project-Specific Rules
+
+#### Windows PowerShell Compatibility
+- Use `cmd /c npm <command>` instead of `npm <command>` to bypass PowerShell execution policy
+- All npm commands should be prefixed with `cmd /c` when running in PowerShell
+
+#### Port Configuration
+- Frontend: http://localhost:3000
+- Backend: http://localhost:3010
+- PostgreSQL: localhost:5435 (non-standard port to avoid conflicts)
+
+#### Database Connection
+- Use Prisma ORM for all database operations
+- Connection string from `DATABASE_URL` environment variable
+- Always run `npx prisma generate` after schema changes
+
+#### Development Workflow
+- Start Docker first: `docker-compose up -d`
+- Backend uses `ts-node-dev` for hot reload
+- Frontend uses Create React App's built-in hot reload
+- Both servers should run simultaneously for full-stack development
+
+#### Code Style
+- TypeScript strict mode enabled
+- Use explicit types, avoid `any`
+- Follow existing patterns in memory bank files
+- Update memory bank when introducing new patterns
+
+#### File Structure
+- Backend code in `backend/src/`
+- Frontend code in `frontend/src/`
+- Database schema in `backend/prisma/schema.prisma`
+- Memory bank files in `memory-bank/`
+
+### When Making Changes
+1. **Check memory bank files** for existing patterns and conventions
+2. **Follow established patterns** unless there's a good reason to change
+3. **Update memory bank** if introducing new patterns or making architectural changes
+4. **Document decisions** in `architecture.md` if making significant changes
+
+### Context Priority
+1. Memory bank files (most reliable, project-specific)
+2. Existing code patterns in the codebase
+3. Standard best practices for the technology stack
+

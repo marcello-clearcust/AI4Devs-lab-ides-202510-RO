@@ -14,7 +14,89 @@ datasource db {
 }
 
 model User {
-  id    Int     @id @default(autoincrement())
-  email String  @unique
-  name  String?
+  id           String     @id @default(uuid())
+  email        String     @unique
+  name         String
+  surname      String
+  passwordHash String
+  role         String     @default("RECRUITER")
+  isActive     Boolean    @default(true)
+  lastLogin    DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  auditLogs    AuditLog[]
+  candidates   Candidate[]
+}
+
+model Candidate {
+  id            String   @id @default(uuid())
+  name          String
+  surname       String
+  email         String   @unique
+  phone         String
+  address       String
+  cvFile        Bytes?
+  cvFileName    String?
+  cvFileType    String?
+  cvFileIv      Bytes?
+  cvFileAuthTag Bytes?
+  createdBy     String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  education     Education[]
+  workExperience WorkExperience[]
+  createdByUser User     @relation(fields: [createdBy], references: [id], onDelete: Restrict)
+}
+
+model AuditLog {
+  id           String   @id @default(uuid())
+  userId       String?
+  action       String
+  resourceType String
+  resourceId   String?
+  details      Json?
+  ipAddress    String?
+  userAgent    String?
+  createdAt    DateTime @default(now())
+  user         User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model DegreeOption {
+  id        String     @id @default(uuid())
+  name      String     @unique
+  createdAt DateTime   @default(now())
+  education Education[]
+}
+
+model Education {
+  id          String      @id @default(uuid())
+  candidateId String
+  degreeId    String?
+  degreeCustom String?
+  institution String
+  fieldOfStudy String?
+  startDate   DateTime
+  endDate     DateTime?
+  candidate   Candidate  @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  degree      DegreeOption? @relation(fields: [degreeId], references: [id], onDelete: SetNull)
+}
+
+model PositionOption {
+  id            String         @id @default(uuid())
+  name          String         @unique
+  createdAt     DateTime       @default(now())
+  workExperience WorkExperience[]
+}
+
+model WorkExperience {
+  id            String         @id @default(uuid())
+  candidateId   String
+  positionId    String?
+  positionCustom String?
+  company       String
+  description   String?
+  startDate     DateTime
+  endDate       DateTime?
+  candidate     Candidate     @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  position      PositionOption? @relation(fields: [positionId], references: [id], onDelete: SetNull)
 }

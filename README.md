@@ -16,6 +16,9 @@ This project is a full-stack application with a React frontend and an Express ba
   - `public/`: Contains static files such as the HTML file and images.
   - `build/`: Contains the production-ready build of the frontend.
 - `docker-compose.yml`: Contains the Docker Compose configuration to manage your application's services.
+- `memory-bank/`: Contains structured documentation files that provide context to AI assistants working on this project. See `memory-bank/README.md` for details.
+- `prompts-iniciales.md`: A log file used to document all prompts when required during project development and setup.
+- `.cursorrules`: Cursor IDE configuration file that references memory bank files for better AI context.
 - `README.md`: This file contains information about the project and instructions on how to run it.
 
 ## Project Structure
@@ -83,7 +86,7 @@ This will start a PostgreSQL database in a Docker container. The -d flag runs th
 
 To access the PostgreSQL database, you can use any PostgreSQL client with the following connection details:
  - Host: localhost
- - Port: 5432
+ - Port: 5435 (Note: This port has been changed from the standard 5432 to avoid collision with an existing PostgreSQL instance)
  - User: postgres
  - Password: password
  - Database: mydatabase
@@ -94,6 +97,47 @@ To stop the Docker container, run the following command:
 ```
 docker-compose down
 ```
+
+## Prompt Logging
+
+This project includes a `prompts-iniciales.md` file in the root directory to log all prompts when required during development and setup. This helps maintain a record of important prompts, their context, and outcomes.
+
+### How to Use
+
+When logging a prompt, add an entry to `prompts-iniciales.md` following this format:
+
+```
+### [Date] - [Title/Description]
+
+**Prompt:**
+[The actual prompt text]
+
+**Context:**
+[Any relevant context about the prompt]
+
+**Result:**
+[What was accomplished or the outcome]
+
+---
+```
+
+This log file serves as documentation for tracking development decisions, AI-assisted tasks, and project setup procedures.
+
+## Memory Bank System
+
+This project uses a memory bank system located in the `memory-bank/` directory to provide structured context to AI assistants. The memory bank contains:
+
+- **project-overview.md**: General project information and structure
+- **backend.md**: Backend architecture and patterns
+- **frontend.md**: Frontend architecture and patterns
+- **database.md**: Database configuration and Prisma setup
+- **docker.md**: Docker configuration
+- **development-workflow.md**: Common workflows and commands
+- **architecture.md**: Architecture decisions
+- **common-patterns.md**: Code conventions and patterns
+
+The `.cursorrules` file configures Cursor to reference these memory bank files for better context. See `memory-bank/README.md` for more information.
+
 # ES
 # LTI - Sistema de Seguimiento de Talento
 
@@ -112,6 +156,9 @@ Este proyecto es una aplicación full-stack con un frontend en React y un backen
   - `public/`: Contiene archivos estáticos como el archivo HTML e imágenes.
   - `build/`: Contiene la construcción lista para producción del frontend.
 - `docker-compose.yml`: Contiene la configuración de Docker Compose para gestionar los servicios de tu aplicación.
+- `memory-bank/`: Contiene archivos de documentación estructurados que proporcionan contexto a los asistentes de IA que trabajan en este proyecto. Ver `memory-bank/README.md` para más detalles.
+- `prompts-iniciales.md`: Un archivo de registro utilizado para documentar todos los prompts cuando sea necesario durante el desarrollo y configuración del proyecto.
+- `.cursorrules`: Archivo de configuración de Cursor IDE que hace referencia a los archivos del memory bank para un mejor contexto de IA.
 - `README.md`: Este archivo contiene información sobre el proyecto e instrucciones sobre cómo ejecutarlo.
 
 ## Estructura del Proyecto
@@ -179,7 +226,7 @@ Esto iniciará una base de datos PostgreSQL en un contenedor Docker. La bandera 
 
 Para acceder a la base de datos PostgreSQL, puedes usar cualquier cliente PostgreSQL con los siguientes detalles de conexión:
  - Host: localhost
- - Port: 5432
+ - Port: 5435 (Nota: Este puerto ha sido cambiado del estándar 5432 para evitar colisión con una instancia PostgreSQL existente)
  - User: postgres
  - Password: password
  - Database: mydatabase
@@ -190,3 +237,43 @@ Para detener el contenedor Docker, ejecuta el siguiente comando:
 ```
 docker-compose down
 ```
+
+## Registro de Prompts
+
+Este proyecto incluye un archivo `prompts-iniciales.md` en el directorio raíz para registrar todos los prompts cuando sea necesario durante el desarrollo y la configuración. Esto ayuda a mantener un registro de prompts importantes, su contexto y resultados.
+
+### Cómo Usar
+
+Al registrar un prompt, agrega una entrada a `prompts-iniciales.md` siguiendo este formato:
+
+```
+### [Fecha] - [Título/Descripción]
+
+**Prompt:**
+[El texto real del prompt]
+
+**Contexto:**
+[Cualquier contexto relevante sobre el prompt]
+
+**Resultado:**
+[Lo que se logró o el resultado]
+
+---
+```
+
+Este archivo de registro sirve como documentación para rastrear decisiones de desarrollo, tareas asistidas por IA y procedimientos de configuración del proyecto.
+
+## Sistema Memory Bank
+
+Este proyecto utiliza un sistema de memory bank ubicado en el directorio `memory-bank/` para proporcionar contexto estructurado a los asistentes de IA. El memory bank contiene:
+
+- **project-overview.md**: Información general del proyecto y estructura
+- **backend.md**: Arquitectura y patrones del backend
+- **frontend.md**: Arquitectura y patrones del frontend
+- **database.md**: Configuración de base de datos y setup de Prisma
+- **docker.md**: Configuración de Docker
+- **development-workflow.md**: Flujos de trabajo y comandos comunes
+- **architecture.md**: Decisiones de arquitectura
+- **common-patterns.md**: Convenciones y patrones de código
+
+El archivo `.cursorrules` configura Cursor para hacer referencia a estos archivos del memory bank para un mejor contexto. Ver `memory-bank/README.md` para más información.

@@ -60,7 +60,7 @@ export const sanitizeInput = (
   next: NextFunction
 ): void => {
   // Sanitize body (but preserve file uploads)
-  if (req.body && typeof req.body === 'object' && !req.file && !req.files) {
+  if (req.body && typeof req.body === 'object') {
     req.body = sanitizeRequestBody(req.body);
   }
   

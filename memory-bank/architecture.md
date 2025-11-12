@@ -57,13 +57,74 @@
 - Swagger documentation for API endpoints
 - Default route returns simple greeting
 
+## Security Architecture
+
+### Authentication & Authorization
+- JWT-based authentication implemented
+- Protected routes require valid JWT token
+- User roles: RECRUITER (default)
+- See [security.md](security.md#authentication) for details
+
+### File Security
+- CV files encrypted with AES-256-GCM before storage
+- Encryption keys stored in environment variables
+- IV and AuthTag stored separately in database
+- See [security.md](security.md#file-encryption) for details
+
+### Input Security
+- Global input sanitization middleware
+- Prevents XSS attacks
+- Error message sanitization
+- See [security.md](security.md#input-sanitization) for details
+
+### Rate Limiting
+- Different limits for different endpoint types
+- Prevents API abuse and brute-force attacks
+- See [security.md](security.md#rate-limiting) for details
+
+### Audit Logging
+- All sensitive operations logged
+- Tracks user actions, IP addresses, user agents
+- See [security.md](security.md#audit-logging) for details
+
+## API Design Decisions
+
+### Response Format Standardization
+- **Success with data**: `{ data: [...] }` or `{ data: {...} }`
+- **Success with message**: `{ message: "...", data: {...} }`
+- **Error responses**: `{ message: "...", errors: { field: "error" } }`
+- Consistent format across all endpoints
+
+### Error Handling Architecture
+- Centralized error handler middleware
+- Structured error responses
+- Error message sanitization
+- Server-side logging with full details
+- See [security.md](security.md#error-handling) for details
+
+## File Upload Architecture
+
+### Flow
+1. Frontend validates file type and size (UX)
+2. File sent via multipart/form-data
+3. Multer middleware validates type and size (security)
+4. File encrypted with AES-256-GCM
+5. Encrypted file, IV, and AuthTag stored in database
+
+### Storage Strategy
+- Files stored as BLOBs in PostgreSQL
+- Encrypted before storage
+- Metadata (filename, type) stored separately
+- See [security.md](security.md#file-upload-security) for details
+
 ## Future Considerations
-- Add authentication/authorization
-- Implement proper error response format (JSON)
-- Add request validation middleware
+- Add more granular authorization (role-based access control)
+- Implement file scanning for malware
+- Add API versioning
 - Consider adding shared types package
 - Add CI/CD pipeline
 - Environment-specific configurations
+- Implement file download with decryption
 
 ## Code Style
 - TypeScript strict mode enabled

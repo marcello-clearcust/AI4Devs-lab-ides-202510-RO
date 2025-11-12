@@ -27,6 +27,10 @@ The memory bank system helps:
 ### Workflow
 - **development-workflow.md**: Common development workflows, commands, and procedures
 
+### Security & Issues
+- **security.md**: Security best practices, authentication, encryption, and security patterns
+- **known-issues.md**: Common bugs encountered during development and their solutions
+
 ## Usage
 
 ### For AI Assistants

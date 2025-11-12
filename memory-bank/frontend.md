@@ -64,8 +64,99 @@ frontend/
 - Hot reload enabled in development mode
 - Environment variables can be configured via `.env` files
 
+## API Client Patterns
+
+### Authentication
+- JWT token stored in `localStorage` (`src/utils/auth.ts`)
+- Token included in `Authorization` header for all API requests
+- Automatic redirect to login on 401 Unauthorized
+
+### Caching Strategy
+- Implement caching for frequently called APIs (e.g., degree/position options)
+- Cache duration: 5 minutes
+- Fallback to cached data if request fails
+- Prevents duplicate API calls (especially important with React StrictMode)
+
+```typescript
+// Example caching pattern
+const optionsCache: {
+  degrees: { data: DegreeOption[]; timestamp: number } | null;
+} = { degrees: null };
+
+const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
+
+export const fetchDegreeOptions = async (): Promise<DegreeOption[]> => {
+  const now = Date.now();
+  if (optionsCache.degrees && (now - optionsCache.degrees.timestamp) < CACHE_DURATION) {
+    return optionsCache.degrees.data;
+  }
+  // ... fetch and cache
+};
+```
+
+### Error Handling
+- Convert structured API errors to user-friendly messages
+- Display errors in AlertMessage component
+- Handle network errors gracefully
+
+## File Upload Components
+
+### FileUpload Component Pattern
+- Use Material-UI Button with direct `onClick` handler
+- **Do NOT** use `component="span"` prop (causes click issues)
+- Trigger hidden file input via `ref.current.click()`
+- Add `setTimeout` to ensure click happens after event propagation
+- See [known-issues.md](known-issues.md#material-ui-button-not-triggering-file-input) for details
+
+```typescript
+const handleButtonClick = () => {
+  setTimeout(() => {
+    if (fileInputRef.current) {
+      fileInputRef.current.click();
+    }
+  }, 0);
+};
+
+<Button
+  type="button" // Prevent form submission
+  onClick={handleButtonClick}
+  // Do NOT use component="span"
+>
+  Subir CV
+</Button>
+```
+
+## React Hook Form Patterns
+
+### FormProvider Usage
+- Wrap form with `FormProvider` to enable `useFormContext()` in nested components
+- Use `useFieldArray` for dynamic form fields (education, work experience)
+
+```typescript
+const methods = useForm<FormData>({ defaultValues: {...} });
+
+return (
+  <FormProvider {...methods}>
+    <form onSubmit={methods.handleSubmit(onSubmit)}>
+      <EducationSection /> {/* Can use useFormContext() */}
+    </form>
+  </FormProvider>
+);
+```
+
+### Autocomplete Patterns
+- Material-UI Autocomplete with `freeSolo` for predefined + custom values
+- Manage `degreeId`/`degreeCustom` or `positionId`/`positionCustom` fields
+- Fetch options from API with caching
+- See [known-issues.md](known-issues.md#react-strictmode-causing-429-errors) for caching considerations
+
 ## Known Warnings
 - `babel-preset-react-app` imports deprecated packages
 - Consider adding `@babel/plugin-proposal-private-property-in-object` to devDependencies
 - Some dependencies may show deprecation warnings but are still functional
+
+## Common Issues
+- See [known-issues.md](known-issues.md) for common bugs and solutions
+- React StrictMode causes double API calls in development - implement caching
+- Material-UI Button click issues - use direct onClick handler
 
